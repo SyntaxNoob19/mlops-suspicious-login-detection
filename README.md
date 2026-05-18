@@ -1,6 +1,6 @@
 # Suspicious Login Detection System
 
-## 🎯 Project Overview
+## Project Overview
 An end-to-end MLOps-based machine learning system for detecting suspicious and fraudulent login attempts using behavioral analysis. Implements a complete MLOps pipeline with automated model training, real-time predictions via REST API, and monitoring with Prometheus.
 
 **Performance**: 99.95% accuracy | 99.87% precision | 100% recall | 0.9994 F1-score
@@ -9,7 +9,7 @@ Performance was achieved on a synthetic behavioral login dataset.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 ```
 project/
 ├── app/                       # FastAPI application
@@ -37,7 +37,7 @@ project/
 
 ---
 
-## 🔍 Component Details
+## Component Details
 
 | Component | Purpose |
 |-----------|---------|
@@ -51,7 +51,7 @@ project/
 
 ---
 
-## 🔄 Workflow
+## Workflow
 ```
 login_events.csv
     ↓
@@ -70,7 +70,7 @@ Prometheus collects metrics
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.12
@@ -93,7 +93,7 @@ pip install -r requirements.txt
 
 3. **Train the model:**
 ```bash
-python training/train.py
+python -m training.train
 ```
 This creates `models/model.pkl` and `models/model_metrics.json`
 
@@ -108,9 +108,31 @@ Server runs on http://localhost:8000
 curl http://localhost:8000/health
 ```
 
+## Important Setup Step
+
+The trained model file (`models/model.pkl`) is not stored in GitHub.
+
+After cloning the repository, you must train the model first before starting the API.
+
+### Train the model
+```bash
+python -m training.train
+```
+
+This will generate:
+
+- `models/model.pkl`
+- `models/model_metrics.json`
+
+### Start the API
+
+```bash
+uvicorn app.main:app --reload
+```
+
 ---
 
-## 🧪 API Usage
+## API Usage
 
 ### Request Format (POST /predict)
 
@@ -176,7 +198,7 @@ curl http://localhost:8000/health
 
 ---
 
-## 📊 Deployment & Monitoring
+## Deployment & Monitoring
 
 ### Docker Deployment
 
@@ -221,7 +243,7 @@ histogram_quantile(0.95, sum(rate(login_prediction_latency_seconds_bucket[1m])) 
 
 ---
 
-## 🔧 Tech Stack
+## Tech Stack
 
 | Component | Technology |
 |-----------|-----------|
@@ -235,7 +257,7 @@ histogram_quantile(0.95, sum(rate(login_prediction_latency_seconds_bucket[1m])) 
 
 ---
 
-## 🤖 Model Details
+## Model Details
 
 ### Input Features (19 total)
 - **Location**: Country, City
@@ -260,18 +282,18 @@ histogram_quantile(0.95, sum(rate(login_prediction_latency_seconds_bucket[1m])) 
 
 ---
 
-## 📌 Key Features
+## Key Features
 
-✅ **Behavioral Analysis**: Detects credential stuffing and account takeover  
-✅ **Real-time API**: Real-time prediction support  
-✅ **End-to-End MLOps Pipeline**: Containerized deployment, Prometheus monitoring, error handling  
-✅ **High Accuracy**: 99.95% with 100% recall on suspicious cases  
-✅ **Modular Architecture**: Clear separation of training, API, and monitoring  
-✅ **Well-documented**: Auto-generated API docs at `/docs`  
+- **Behavioral Analysis**: Detects credential stuffing and account takeover  
+- **Real-time API**: Real-time prediction support  
+- **End-to-End MLOps Pipeline**: Containerized deployment, Prometheus monitoring, error handling  
+- **High Accuracy**: 99.95% with 100% recall on suspicious cases  
+- **Modular Architecture**: Clear separation of training, API, and monitoring  
+- **Well-documented**: Auto-generated API docs at `/docs`  
 
 ---
 
-## 🛠️ Development
+## Development
 
 ### Running Tests
 ```bash
@@ -287,13 +309,13 @@ curl http://localhost:8000/metrics
 
 ### Training a New Model
 ```bash
-python training/train.py
+python -m training.train
 ```
 Outputs: `models/model.pkl`, `models/model_metrics.json`, `models/confusion_matrix.png`
 
 ---
 
-## ⚠️ Notes
+## Notes
 
 - Model trained on test/synthetic data; validate with production data before deployment
 - Does not include 2FA or identity verification (separate security layer)
@@ -307,6 +329,6 @@ Outputs: `models/model.pkl`, `models/model_metrics.json`, `models/confusion_matr
 
 ---
 
-## 📄 License & Credits
+## License & Credits
 
-College MLOps project for cybersecurity education
+MLOps project for cybersecurity education
